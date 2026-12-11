@@ -27,6 +27,15 @@ _TITLE_WORDS = {"Mr", "Mrs", "Ms", "Dr", "President", "Prime", "Minister", "Chan
 _ORG_HINTS = {"Inc", "Ltd", "Corp", "Corporation", "Bank", "Group", "Party", "Council", "University",
               "Commission", "Association", "Company", "Club", "United", "FC", "BBC", "Agency", "Union"}
 _MONTHS = "January February March April May June July August September October November December".split()
+# Small gazetteer for lowercase text (the BBC CSV is all lowercase, which
+# defeats capitalization cues). Only used by the no-spaCy fallback.
+_PLACES = set("""uk usa britain england scotland wales ireland london europe france germany italy spain
+china japan india russia iraq iran israel australia canada brazil africa america washington paris
+berlin moscow beijing tokyo brussels glasgow edinburgh dublin""".split())
+_ORGS = set("""bbc labour conservatives tories eu un nato fifa uefa microsoft google apple sony nintendo yahoo ibm
+intel vodafone bt worldcom enron chelsea arsenal liverpool manchester united fa imf""".split())
+_HONORIFIC = re.compile(r"\b(?:mr|mrs|ms|dr|sir|lord)\.?\s+([a-z][a-z'-]{2,})")
+
 _STOP_CAPS = {"The", "A", "An", "In", "On", "At", "But", "And", "It", "He", "She", "They", "We", "This",
               "That", "His", "Her", "Their", "Its", "If", "As", "For", "After", "Before", "When", "While"}
 
@@ -73,6 +82,18 @@ class EntityRelationshipMapper:
             else:
                 label = "GPE" if len(words) == 1 else "ORG"
             found.append({"text": span, "label": label, "start": start, "end": start + len(span)})
+        if sum(c.isupper() for c in text) < 0.01 * max(len(text), 1):  # essentially lowercase text
+            from src.utils.deps import nltk_stopwords
+            stops = nltk_stopwords()
+            for m in _HONORIFIC.finditer(text):
+                if m.group(1) in stops:
+                    continue
+                found.append({"text": m.group(1), "label": "PERSON", "start": m.start(1), "end": m.end(1)})
+            for m in re.finditer(r"\b[a-z]+\b", text):
+                w = m.group()
+                label = "GPE" if w in _PLACES else "ORG" if w in _ORGS else None
+                if label:
+                    found.append({"text": w, "label": label, "start": m.start(), "end": m.end()})
         found.sort(key=lambda e: e["start"])
         dedup, last_end = [], -1
         for e in found:

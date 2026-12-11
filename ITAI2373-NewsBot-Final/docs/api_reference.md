@@ -134,7 +134,7 @@ Prediction(category: 'str', confidence: 'float', probabilities: 'dict', alternat
 
 Topic discovery with LDA and NMF (Module A, rubric item: Topic Modeling).
 
-#### class `TopicModeler(n_topics: int = 10, method: str = lda, max_features: int = 5000, min_df: int = 2, max_df: float = 0.85, random_state: int = 42)`
+#### class `TopicModeler(n_topics: int = 10, method: str = lda, max_features: int = 5000, min_df: int = 2, max_df: float = 0.85, random_state: int = 42, extra_stop_words=(not, no, nor, mr, mrs, ms, say, said))`
 
 
 

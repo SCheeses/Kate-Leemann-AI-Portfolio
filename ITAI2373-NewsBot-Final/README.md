@@ -79,16 +79,24 @@ ITAI2373-NewsBot-Final/
 
 ## Results
 
-Run the notebooks with the BBC CSV, then copy the key numbers here from `data/results/`.
+Two columns: a **reference run with classical backends only** (no spaCy, VADER, or transformers; [details](data/results/reference_classical_backends/README.md)) and the **full Colab run**, to be filled in from `data/results/`.
 
-| Measure | Value | Source |
-|---|---:|---|
-| Holdout accuracy / macro F1 (midterm SVM: 0.9757 / 0.9740) | _fill in_ | `02_model_comparison_cv.csv`, notebook 02 |
-| Expected calibration error | _fill in_ | notebook 02 |
-| Topic model (method, k, UMass coherence) | _fill in_ | `03_topic_selection.csv` |
-| Semantic search precision@5 | _fill in_ | `04_search_eval.csv` |
-| Language detection (16 samples) | _fill in_ (built-in detector offline: 15/16) | notebook 05 |
-| Intent accuracy (27 held-out queries) | 0.815 with the classical backend | notebook 06 |
+| Measure (BBC holdout n=288 unless noted) | Classical reference run | Full Colab run |
+|---|---:|---:|
+| Model chosen by CV macro F1 | ensemble (CV 0.9746) | _fill in_ |
+| Holdout accuracy / macro F1 (midterm SVM: 0.9757 / 0.9740) | 0.9583 / 0.9554 | _fill in_ |
+| Technology recall (midterm: 0.9149) | 0.9149 | _fill in_ |
+| Expected calibration error | 0.042 | _fill in_ |
+| Review threshold 0.6: auto-routed share / accuracy on it | 95.1% / 98.5% | _fill in_ |
+| Errors that the review flag would have caught | 8 of 12 | _fill in_ |
+| Topic model (by UMass coherence) | NMF, k=5, coherence −1.13, diversity 0.98 | _fill in_ |
+| Extractive summary ROUGE-L vs lead-3 / unsupported numbers | 0.651 / 0 | _fill in_ |
+| Semantic search precision@5 (5 probe queries) | 0.96 | _fill in_ |
+| Language detection (16 team-written samples) | 15/16 | _fill in_ |
+| Intent accuracy (27 held-out queries) | 0.815 | _fill in_ |
+| Full single-article analysis time | 0.3 s | _fill in_ |
+
+The classical run is below the midterm on accuracy, probably because its crude rule-based lemmatizer replaces spaCy. The full run restores spaCy lemmas. Its five topics map almost one-to-one onto the five BBC sections, and its calibration is good (stated confidence tracks accuracy within about 4 points).
 
 ## Evaluation honesty and limits
 

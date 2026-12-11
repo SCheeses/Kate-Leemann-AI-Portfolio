@@ -77,3 +77,9 @@ def test_feature_extractor_dense_is_normalized(corpus):
 def test_handcrafted_features():
     f = handcrafted_features("The cat sat. The dog ran!")
     assert f["sentence_count"] == 2 and f["word_count"] == 6
+
+
+def test_split_sentences_lowercase_bbc_text():
+    # The BBC CSV is lowercase; sentences must still split, abbreviations must not.
+    sents = split_sentences("mr. brown said profits rose. the u.s. market fell 2.5%. analysts agreed.")
+    assert sents == ["mr. brown said profits rose.", "the u.s. market fell 2.5%.", "analysts agreed."]

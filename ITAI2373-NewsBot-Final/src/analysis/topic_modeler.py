@@ -17,12 +17,15 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
 class TopicModeler:
     def __init__(self, n_topics: int = 10, method: str = "lda", max_features: int = 5000,
-                 min_df: int = 2, max_df: float = 0.85, random_state: int = 42):
+                 min_df: int = 2, max_df: float = 0.85, random_state: int = 42,
+                 extra_stop_words=("not", "no", "nor", "mr", "mrs", "ms", "say", "said")):
         if method not in {"lda", "nmf"}:
             raise ValueError("method must be 'lda' or 'nmf'")
         self.n_topics, self.method = n_topics, method
         self.max_features, self.min_df, self.max_df = max_features, min_df, max_df
         self.random_state = random_state
+        # Negation is kept for classification but is noise for theme discovery.
+        self.extra_stop_words = list(extra_stop_words) if extra_stop_words else None
         self.vectorizer = None
         self.model = None
         self.doc_topic_ = None
@@ -33,7 +36,7 @@ class TopicModeler:
         min_df = self.min_df if n_docs >= 10 else 1
         max_df = self.max_df if n_docs >= 10 else 1.0
         cls = CountVectorizer if self.method == "lda" else TfidfVectorizer
-        return cls(max_features=self.max_features, min_df=min_df, max_df=max_df)
+        return cls(max_features=self.max_features, min_df=min_df, max_df=max_df, stop_words=self.extra_stop_words)
 
     def _make_model(self, k):
         if self.method == "lda":

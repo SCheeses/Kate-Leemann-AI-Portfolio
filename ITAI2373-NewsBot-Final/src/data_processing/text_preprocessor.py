@@ -107,7 +107,26 @@ def normalize_for_language(text) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-_SENT_SPLIT = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9\"'(])")
+# Split after . ! ? followed by whitespace. The BBC text is all lowercase, so
+# the next sentence may start with a lowercase letter; common abbreviations
+# and initials ("mr.", "u.s.", "j. smith") are protected from splitting.
+_SENT_SPLIT = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=\S)")
+_NO_SPLIT_BEFORE = re.compile(r"(?:\b(?:mr|mrs|ms|dr|st|prof|gen|sen|rep|gov|jr|sr|vs|no|inc|ltd|co|corp|"
+                              r"jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)|\b[a-z]|\b(?:[a-z]\.){2,})\.$",
+                              re.IGNORECASE)
+
+
+def _split_block(block: str) -> list[str]:
+    pieces, out = _SENT_SPLIT.split(block), []
+    for piece in pieces:
+        piece = piece.strip()
+        if not piece:
+            continue
+        if out and _NO_SPLIT_BEFORE.search(out[-1]):
+            out[-1] = f"{out[-1]} {piece}"
+        else:
+            out.append(piece)
+    return out
 
 
 def split_sentences(text) -> list[str]:
@@ -123,7 +142,7 @@ def split_sentences(text) -> list[str]:
     for block in re.split(r"\n\s*\n|\n", text):
         block = block.strip()
         if block:
-            sentences.extend(s.strip() for s in _SENT_SPLIT.split(block) if s.strip())
+            sentences.extend(_split_block(block))
     return sentences
 
 
@@ -175,7 +194,9 @@ class TextPreprocessor:
             with self.nlp.select_pipes(disable=[p for p in ("parser", "ner") if p in self.nlp.pipe_names]):
                 toks = [t.lemma_.lower() for t in self.nlp(cleaned) if t.is_alpha]
         elif self.lemmatize:
-            toks = [_suffix_lemma(t) for t in cleaned.split()]
+            # Filter stop words before the crude lemmatizer ("this" must not become "thi").
+            toks = [_suffix_lemma(t) for t in cleaned.split()
+                    if not self.remove_stopwords or t not in self.stop_words]
         else:
             toks = cleaned.split()
         return [t for t in toks if len(t) > 1 and (not self.remove_stopwords or t not in self.stop_words)]

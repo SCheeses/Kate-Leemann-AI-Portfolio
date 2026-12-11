@@ -71,17 +71,23 @@ The midterm corrections are kept: HTML parsing that preserves word boundaries, c
 - **Explanations:** for each term in the article, contribution = TF-IDF weight × (class coefficient − mean of the other classes' coefficients), from a logistic regression on the same features. The highest positive contributions are reported.
 - **Safety:** text with no known vocabulary is rejected instead of being assigned an intercept-driven class (midterm fix).
 
-| Metric (BBC holdout, n=288) | Midterm SVM | NewsBot 2.0 |
-|---|---:|---:|
-| Accuracy | 0.9757 | **[RUN]** |
-| Macro F1 | 0.9740 | **[RUN]** |
-| Expected calibration error | n/a | **[RUN]** |
-| Share auto-routed at threshold 0.55 / accuracy on that share | n/a | **[RUN]** |
+| Metric (BBC holdout, n=288) | Midterm SVM | 2.0 classical reference run* | 2.0 full run |
+|---|---:|---:|---:|
+| Accuracy | 0.9757 | 0.9583 | **[RUN]** |
+| Macro F1 | 0.9740 | 0.9554 | **[RUN]** |
+| Technology recall | 0.9149 | 0.9149 | **[RUN]** |
+| Expected calibration error | n/a | 0.042 | **[RUN]** |
+| Threshold 0.6: auto-routed share / accuracy on that share | n/a | 95.1% / 98.5% | **[RUN]** |
+| Errors caught by the review flag (confidence < 0.55) | n/a | 8 of 12 | **[RUN]** |
+
+\*Rule-based lemmatizer instead of spaCy; see `data/results/reference_classical_backends/`. CV macro F1 in that run: ensemble 0.9746, logistic regression 0.9743, naive Bayes 0.9737, calibrated SVM 0.9721. Most remaining errors are articles that genuinely span sections (games companies, BBC governance, EU fraud). The review flag caught 8 of the 12 errors, and in 7 of those 8 the correct section was the secondary label, which is the behaviour the review design is meant to produce.
 
 Sources: `02_model_comparison_cv.csv`, `02_per_class_metrics.csv`, `02_review_queue_tradeoff.csv`.
 
 ### 4.3 Topic modeling (`topic_modeler.py`)
-LDA (on word counts) and NMF (on TF-IDF) are both supported. The number of topics is chosen from {5, 8, 10, 12, 15} by **UMass coherence** (computed in-house, no gensim) with **topic diversity** as a tie-breaker. LDA perplexity is also reported. Outputs: topic table, topic-versus-category crosstab, per-article topic mixture, dominant-topic clusters, an interactive 2-D map, and `topic_trends` / `emerging_topics` for dated data. **[RUN]**: chosen method and k, coherence, diversity (`03_topic_selection.csv`).
+LDA (on word counts) and NMF (on TF-IDF) are both supported. The number of topics is chosen from {5, 8, 10, 12, 15} by **UMass coherence** (computed in-house, no gensim) with **topic diversity** as a tie-breaker. LDA perplexity is also reported. Topic modeling adds stop words ("not", "mr", "said") that classification keeps. Outputs: topic table, topic-versus-category crosstab, per-article topic mixture, dominant-topic clusters, an interactive 2-D map, and `topic_trends` / `emerging_topics` for dated data.
+
+*Classical reference run:* NMF with k=5 had the best coherence (−1.13) and diversity (0.98). Its topics are labour/election/blair, game/win/england, bn/growth/economy, film/award/best, and mobile/phone/people, closely matching the five sections. Only 5% of articles have a dominant topic below 50% weight. **[RUN]**: full-run selection (`03_topic_selection.csv`).
 
 ### 4.4 Sentiment (`sentiment_analyzer.py`)
 VADER compound score with the midterm thresholds (±0.05). New: sentence-agreement confidence, subjectivity (1 − neutral share), most positive and most negative sentence, emotion-keyword rates (exploratory lexicon), **entity-level (aspect) tone**, weekly or monthly trend aggregation, and rolling z-score anomaly detection. An optional transformer sentiment model can be added for comparison.
@@ -93,16 +99,18 @@ spaCy NER (PERSON, ORG, GPE, LOC, DATE, MONEY, EVENT, PRODUCT, NORP). Candidate 
 - **Extractive:** TextRank (PageRank over TF-IDF sentence similarity) blended 70/30 with a lead-position prior. Lengths are 1, 3, or 5 sentences (brief, balanced, detailed).
 - **Abstractive (optional):** `sshleifer/distilbart-cnn-12-6`.
 - **Multi-document:** centrality + lead + optional topic focus, with redundancy filtering (cosine < 0.5 to already chosen sentences).
-- **Quality:** compression ratio, ROUGE-1/2/L against lead-3 (BBC has no reference summaries), **unsupported numbers** (numbers in the summary that are absent from the source), and name support rate. **[RUN]**: `04_summary_quality.csv`.
+- **Quality:** compression ratio, ROUGE-1/2/L against lead-3 (BBC has no reference summaries), **unsupported numbers** (numbers in the summary that are absent from the source), and name support rate. The name check relies on capitals, so it is uninformative on the lowercase BBC text.
+- **Lowercase text:** the Kaggle BBC text is all lowercase, so sentence splitting cannot rely on capital letters. It splits on terminal punctuation and protects abbreviations and initials (regression test `test_split_sentences_lowercase_bbc_text`). The reference run found this bug: before the fix, every article was treated as one sentence.
+- *Classical reference run (30 test articles):* compression 0.21, ROUGE-1/2/L vs lead-3 0.68 / 0.61 / 0.65, zero unsupported numbers. **[RUN]**: abstractive comparison (`04_summary_quality.csv`).
 
 ### 4.7 Semantic search (`embeddings.py`)
-`all-MiniLM-L6-v2` sentence embeddings when available, otherwise TF-IDF + truncated SVD (LSA, 150 dimensions). Cosine search with metadata filters, similar-article lookup, near-duplicate detection, k-means story clustering, and **query expansion** from the LSA term space. **[RUN]**: mean precision@5 on five category-probing queries (`04_search_eval.csv`).
+`all-MiniLM-L6-v2` sentence embeddings when available, otherwise TF-IDF + truncated SVD (LSA, 150 dimensions). Cosine search with metadata filters, similar-article lookup, near-duplicate detection, k-means story clustering, and **query expansion** from the LSA term space. Classical reference run: mean precision@5 = 0.96 on five category-probing queries. Query expansion returned sensible neighbours (e.g. "injury before the final" → ankle; "film awards ceremony" → nomination). 130 article pairs had embedding similarity ≥ 0.95, mostly follow-up stories (e.g. the WorldCom trial series). **[RUN]**: transformer embeddings (`04_search_eval.csv`).
 
 ### 4.8 Multilingual (`src/multilingual/`)
 - **Detection:** `langdetect` when installed, otherwise a function-word profile in which each word is weighted by 1 / (number of languages that share it), plus accent cues. The result is reported as `reliable` only when confidence ≥ 0.5 and the text has at least 5 words. Per-sentence detection reveals code-switching.
 - **Translation:** Helsinki-NLP MarianMT (`opus-mt-{src}-{tgt}`), sentence by sentence, with length ratio and **back-translation similarity**. Without transformers, the translator returns a *glossary gist* explicitly labeled as not a translation, and downstream English analyzers skip it.
 - **Cross-lingual analysis:** per-language category, tone, and entity profiles, with entity-overlap Jaccard scores between languages (entities are taken from the original text because names survive translation). Cultural-context cues (institutions, currencies, date formats) are heuristic aids for analysts.
-- **[RUN]**: detection accuracy on the 16 samples and translation quality (`05_*.csv`). With the built-in detector the offline result was 15/16, with one French paragraph detected as Italian.
+- Built-in detector: 15/16 samples correct. The miss was one French paragraph detected as Italian, and French confidence was lowest overall (0.35–0.54), because French function words overlap with Italian and Spanish. The `reliable` flag correctly marked those low-confidence cases. **[RUN]**: langdetect and MarianMT results (`05_*.csv`).
 
 ### 4.9 Conversational interface (`src/conversation/`)
 - **Intents (11):** search, summarize, sentiment, classify, compare, relationship, topics, trends, translate, entities, help. A word + character n-gram TF-IDF logistic regression is trained on built-in seed utterances, and high-precision keyword rules override it.
@@ -137,12 +145,12 @@ All settings live in `config/settings.py` (`NewsBotConfig`). Common overrides: `
 
 ## 7. Performance
 
-**[RUN]** from `07_timings.csv`: training time, corpus indexing time (dominated by spaCy parsing, roughly linear in article count), and seconds per article in batch analysis. Transformer backends add model download time on first use and are much faster on a GPU runtime.
+Classical reference run (CPU): training 7.7 s (1,152 articles), corpus indexing 19 s (1,440 articles), 0.3 s for a full single-article analysis, and 0.02 s per article in batch mode. spaCy parsing will dominate the full run's indexing time (roughly linear in article count). **[RUN]** from `07_timings.csv`. Transformer backends add model download time on first use and are much faster on a GPU runtime.
 
 ## 8. Limitations and ethics
 
 - **Evaluation:** the BBC holdout already informed midterm error analysis, so final scores on it are comparisons, not unbiased estimates. A new, independent, dated dataset is the most important next step.
-- **Data:** BBC 2004–2005, a single publisher in a single language. Unsupported topics (e.g. health) are still forced into one of the five classes unless confidence falls below the review threshold.
+- **Data:** BBC 2004–2005, a single publisher in a single language, all lowercase (which weakens NER and sentence cues; spaCy still finds entities, as in the midterm). 32 near-duplicate pairs (TF-IDF cosine > 0.9) remain, and 9 of them span the train/test split, which can inflate holdout scores slightly. Unsupported topics (e.g. health) are still forced into one of the five classes unless confidence falls below the review threshold.
 - **Lexicon methods:** VADER and the emotion lexicon measure wording, not events. They miss sarcasm and target attribution.
 - **Relations and graph:** heuristic, no coreference or alias resolution ("IBM" vs. its full name). Co-occurrence is not causation.
 - **Translation:** MarianMT quality varies by language pair. Back-translation similarity is a proxy, not human judgment.

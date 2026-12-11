@@ -164,3 +164,16 @@ def test_every_intent_returns_text(trained_bot, query):
     reply = trained_bot.ask(query, trained_bot.new_conversation())
     assert isinstance(reply["response"], str) and reply["response"]
     assert "error" not in reply.get("results", {}), reply.get("results")
+
+
+def test_untranslated_foreign_text_is_not_classified(trained_bot):
+    out = trained_bot.analyze_article("El gobierno anunció nuevas medidas para impulsar el crecimiento de la economía del país.")
+    if out.get("translation", {}).get("method") != "marian-mt":
+        assert "classification" not in out and "skipped" in out["errors"]["classification"]
+
+
+def test_lowercase_fallback_entities():
+    m = EntityRelationshipMapper()
+    if m.nlp is None:
+        ents = m.extract_entities("mr blair met mr brown in london before the labour conference.")
+        assert {"blair", "brown", "london", "labour"} <= {e["text"] for e in ents}

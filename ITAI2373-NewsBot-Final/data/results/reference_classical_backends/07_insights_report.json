@@ -1,0 +1,192 @@
+{
+  "n_articles": 1440,
+  "insights": [
+    "Sports is the most covered category (342 of 1440 articles, 24%).",
+    "Coverage tone is most positive in Entertainment (mean +0.47) and most negative in Politics (mean +0.06).",
+    "Most frequently mentioned entities (articles): uk (366), bbc (287), london (204), britain (168), europe (165).",
+    "Dominant discovered theme: 'government / labour / election' in 18% of articles.",
+    "Among frequent entities, fogg appears in the most positive coverage (+0.85) and ian in the most negative (-0.69). Co-occurrence with tone is not evidence of cause."
+  ],
+  "topics": [
+    {
+      "topic": 0,
+      "label": "year / world / time",
+      "prevalence": 0.0482,
+      "top_words": "year, world, time, lord, olympic, run, new, race"
+    },
+    {
+      "topic": 1,
+      "label": "year / economy / growth",
+      "prevalence": 0.1102,
+      "top_words": "year, economy, growth, bn, economic, price, market, country"
+    },
+    {
+      "topic": 2,
+      "label": "government / labour / election",
+      "prevalence": 0.1587,
+      "top_words": "government, labour, election, party, minister, blair, people, tory"
+    },
+    {
+      "topic": 3,
+      "label": "company / firm / bn",
+      "prevalence": 0.1164,
+      "top_words": "company, firm, bn, new, share, market, business, deal"
+    },
+    {
+      "topic": 4,
+      "label": "mobile / music / phone",
+      "prevalence": 0.0729,
+      "top_words": "mobile, music, phone, year, number, service, uk, new"
+    },
+    {
+      "topic": 5,
+      "label": "film / best / award",
+      "prevalence": 0.1043,
+      "top_words": "film, best, award, star, win, year, actor, director"
+    },
+    {
+      "topic": 6,
+      "label": "win / play / year",
+      "prevalence": 0.1203,
+      "top_words": "win, play, year, england, match, final, cup, open"
+    },
+    {
+      "topic": 7,
+      "label": "game / player / play",
+      "prevalence": 0.083,
+      "top_words": "game, player, play, half, minute, time, try, good"
+    },
+    {
+      "topic": 8,
+      "label": "club / court / unit",
+      "prevalence": 0.077,
+      "top_words": "club, court, unit, told, charge, yuko, case, year"
+    },
+    {
+      "topic": 9,
+      "label": "people / technology / new",
+      "prevalence": 0.109,
+      "top_words": "people, technology, new, work, use, computer, user, software"
+    }
+  ],
+  "key_players": [
+    [
+      "uk",
+      1302
+    ],
+    [
+      "bbc",
+      1083
+    ],
+    [
+      "britain",
+      798
+    ],
+    [
+      "labour",
+      760
+    ],
+    [
+      "london",
+      714
+    ],
+    [
+      "europe",
+      688
+    ],
+    [
+      "england",
+      632
+    ],
+    [
+      "france",
+      512
+    ],
+    [
+      "blair",
+      481
+    ],
+    [
+      "tories",
+      474
+    ]
+  ],
+  "category_sentiment": {
+    "mean": {
+      "Business": 0.195,
+      "Entertainment": 0.466,
+      "Politics": 0.061,
+      "Sports": 0.459,
+      "Technology": 0.189
+    },
+    "count": {
+      "Business": 335,
+      "Entertainment": 263,
+      "Politics": 266,
+      "Sports": 342,
+      "Technology": 234
+    }
+  },
+  "topic_by_category": {
+    "Business": {
+      "club / court / unit": 25,
+      "company / firm / bn": 144,
+      "film / best / award": 0,
+      "game / player / play": 1,
+      "government / labour / election": 7,
+      "mobile / music / phone": 3,
+      "people / technology / new": 6,
+      "win / play / year": 0,
+      "year / economy / growth": 139,
+      "year / world / time": 10
+    },
+    "Entertainment": {
+      "club / court / unit": 7,
+      "company / firm / bn": 4,
+      "film / best / award": 172,
+      "game / player / play": 5,
+      "government / labour / election": 14,
+      "mobile / music / phone": 50,
+      "people / technology / new": 5,
+      "win / play / year": 2,
+      "year / economy / growth": 3,
+      "year / world / time": 1
+    },
+    "Politics": {
+      "club / court / unit": 8,
+      "company / firm / bn": 9,
+      "film / best / award": 0,
+      "game / player / play": 0,
+      "government / labour / election": 229,
+      "mobile / music / phone": 1,
+      "people / technology / new": 4,
+      "win / play / year": 0,
+      "year / economy / growth": 7,
+      "year / world / time": 8
+    },
+    "Sports": {
+      "club / court / unit": 55,
+      "company / firm / bn": 0,
+      "film / best / award": 2,
+      "game / player / play": 85,
+      "government / labour / election": 2,
+      "mobile / music / phone": 0,
+      "people / technology / new": 0,
+      "win / play / year": 161,
+      "year / economy / growth": 0,
+      "year / world / time": 37
+    },
+    "Technology": {
+      "club / court / unit": 0,
+      "company / firm / bn": 2,
+      "film / best / award": 3,
+      "game / player / play": 22,
+      "government / labour / election": 4,
+      "mobile / music / phone": 46,
+      "people / technology / new": 153,
+      "win / play / year": 1,
+      "year / economy / growth": 3,
+      "year / world / time": 0
+    }
+  }
+}

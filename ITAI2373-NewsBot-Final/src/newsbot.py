@@ -132,13 +132,19 @@ class NewsBot2System:
                 out["errors"][name] = str(exc)
 
         run("language", lambda: self.detector.detect_language(text))
-        english = text
+        english, english_ok = text, True
         if out.get("language", {}).get("language") not in (None, "en", "und") and out["language"]["reliable"]:
             run("translation", lambda: self.translator.translate_text(text, "en", out["language"]["language"]))
             if out.get("translation", {}).get("method") == "marian-mt":
                 english = out["translation"]["translation"]
+            else:
+                # English-trained models would produce confident nonsense on untranslated text.
+                english_ok = False
+                for name in ("classification", "topics"):
+                    out["errors"][name] = ("skipped: article is not English and no translation model is installed "
+                                           "(pip install -r requirements-llm.txt)")
         run("statistics", lambda: handcrafted_features(text))
-        if self.is_trained:
+        if self.is_trained and english_ok:
             run("classification", lambda: self.classifier.predict_with_confidence(english).to_dict())
             run("topics", lambda: self.topics.get_article_topics(self.preprocessor.preprocess(english)))
         run("sentiment", lambda: self.sentiment.analyze_sentiment(english))

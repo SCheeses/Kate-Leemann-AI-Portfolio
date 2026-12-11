@@ -1,0 +1,2 @@
+method,compression,rouge1,rouge2,rougeL,unsupported_numbers,name_support
+extractive,0.213,0.678,0.613,0.651,0.0,0.0
