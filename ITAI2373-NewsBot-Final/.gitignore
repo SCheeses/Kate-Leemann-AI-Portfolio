@@ -1,0 +1,17 @@
+# Source data is not redistributed (Kaggle terms) - see README "Dataset"
+data/raw/BBC News Train.csv
+data/processed/*
+!data/processed/.gitkeep
+# Trained models are recreated by notebooks/02 (pickles can execute code; do not share them)
+data/models/*
+!data/models/.gitkeep
+# Secrets
+config/.env
+*.env
+# Environments and caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+.ruff_cache/

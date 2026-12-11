@@ -1,0 +1,21 @@
+# NewsBot 2.0 dependencies
+# Core pins match the validated midterm environment (Python 3.10-3.12, CPU is enough).
+numpy==2.1.3
+scipy==1.16.3
+pandas==2.2.3
+scikit-learn==1.6.1
+spacy==3.8.16
+nltk==3.9.1
+contractions==0.1.73
+networkx>=3.2,<4
+matplotlib==3.10.0
+seaborn==0.13.2
+plotly==5.24.1
+wordcloud==1.9.6
+pytest>=8,<10
+ipykernel>=6,<8
+
+# Optional language-model backends. Every component falls back to a classical
+# method if these are missing (see docs/technical_documentation.md, "Backends").
+# Colab already ships torch; install these with:  pip install -r requirements-llm.txt
+#   transformers, sentence-transformers, sentencepiece, langdetect

@@ -12,12 +12,28 @@ This portfolio documents my development through hands-on projects, executed note
 
 - **Python and analysis:** Jupyter, Google Colab, NumPy, and Matplotlib
 - **Computer vision:** OpenCV, Pillow, PyTorch, TorchVision, YOLO11, and SAM 2
-- **Natural language processing:** spaCy, NLTK, text preprocessing, TF-IDF, sentiment analysis, and named entity recognition
+- **Natural language processing:** spaCy, NLTK, text preprocessing, TF-IDF, sentiment analysis, named entity recognition, topic modeling (LDA/NMF), summarization, semantic search, machine translation, and intent classification
 - **Machine learning:** Scikit-learn, logistic regression, support vector machines, and multinomial Naive Bayes
 - **Evaluation:** Cross-validation, classification reports, confusion matrices, and error analysis
 - **Reproducibility:** Git, GitHub, dependency management, validation checks, and technical documentation
 
-## Featured Project: NewsBot Intelligence System
+## Featured Project: NewsBot 2.0 News Intelligence System
+
+**ITAI 2373 Final Project | Team LeemannTaylor** · [`ITAI2373-NewsBot-Final/`](ITAI2373-NewsBot-Final/)
+
+Roderick Taylor and I extended our midterm NewsBot into a modular news analysis platform. It is a tested Python package with seven notebooks, and it combines:
+
+- A calibrated ensemble classifier with confidence scores, human-review routing, and term-level explanations
+- LDA/NMF topic discovery with coherence-based model selection
+- Sentiment at article, sentence, and entity level, with trend and anomaly tracking
+- Entity relationship extraction and a knowledge graph
+- Summarization with hallucination checks, semantic search, and query expansion
+- Language detection, translation with quality indicators, and cross-lingual comparison
+- A conversational interface that answers plain-English questions and keeps context across follow-ups
+
+Every heavy model has a documented classical fallback, and each report records which backend produced it. As in the midterm, the README separates what the results show from what still needs independent evaluation.
+
+## NewsBot Intelligence System (Midterm)
 
 **ITAI 2373 Midterm | Team LeemannTaylor**
 
@@ -41,6 +57,8 @@ This project reflects my interest in making model behavior understandable throug
 The project folder contains the current notebook, datasets, generated results, validation checks, and an archived copy of the original submission. Output folders are summarized below.
 
 ~~~text
+ITAI2373-NewsBot-Final/            # NewsBot 2.0: src/ package, notebooks/, tests/, docs/ (see its README)
+
 ITAI2373-NewsBot-Midterm/
 ├── README.md
 ├── NewsBot_Intelligence_System.ipynb

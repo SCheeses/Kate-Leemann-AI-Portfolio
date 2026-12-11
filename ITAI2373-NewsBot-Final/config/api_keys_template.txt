@@ -1,0 +1,13 @@
+# NewsBot 2.0 API key template
+# Copy this file to config/.env (already in .gitignore) and fill in values.
+# NEVER commit real keys. NewsBot runs fully offline without any of these;
+# keys only enable optional online services.
+
+# Optional: Hugging Face token for gated or rate-limited model downloads
+HF_TOKEN=
+
+# Optional: NewsAPI.org key if you add a live news ingestion source
+NEWSAPI_KEY=
+
+# Optional: Flask session secret for a web front end
+NEWSBOT_SECRET_KEY=

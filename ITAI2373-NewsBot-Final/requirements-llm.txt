@@ -1,0 +1,9 @@
+# Optional transformer backends (abstractive summaries, sentence embeddings,
+# MarianMT translation, langdetect). Requires torch (preinstalled on Colab).
+# Ranges rather than exact pins: these libraries change quickly; record the
+# versions you actually ran with `pip freeze > data/results/pip_freeze.txt`.
+transformers>=4.40,<5
+sentence-transformers>=2.7
+sentencepiece>=0.2
+sacremoses>=0.1
+langdetect==1.0.9

@@ -1,0 +1,28 @@
+query,intent
+any recent stories on the housing market,search
+pull up articles that mention Vodafone,search
+I'd like to see sport articles,search
+show negative business stories,search
+find coverage of the World Cup,search
+give me the gist of the coverage on tuition fees,summarize
+sum up the technology stories,summarize
+quick summary of entertainment news please,summarize
+what's the overall tone of business reporting,sentiment
+are the articles about the Prime Minister mostly negative,sentiment
+how positive is the sports coverage,sentiment
+which section would this story go in: shares in Nokia fell after weak results,classify
+put this article in a category,classify
+how does coverage of Arsenal stack up against Chelsea,compare
+Google vs Yahoo coverage,compare
+what links Kofi Annan to the United Nations,relationship
+is there a connection between Tesco and Sainsbury,relationship
+what subjects keep coming up in politics,topics
+which themes dominate the entertainment section,topics
+has negativity increased in recent weeks,trends
+show me how coverage of the election evolved,trends
+translate into English: la economía crece,translate
+what does this French paragraph mean in English,translate
+which people appear most in sports articles,entities
+name the organisations mentioned in tech news,entities
+what can I ask you,help
+hey,help
