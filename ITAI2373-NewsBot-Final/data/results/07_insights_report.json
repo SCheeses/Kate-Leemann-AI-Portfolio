@@ -1,0 +1,192 @@
+{
+  "n_articles": 1440,
+  "insights": [
+    "Sports is the most covered category (342 of 1440 articles, 24%).",
+    "Coverage tone is most positive in Entertainment (mean +0.59) and most negative in Politics (mean +0.05).",
+    "Most frequently mentioned entities (articles): us (297), uk (294), london (180), britain (163), europe (149).",
+    "Dominant discovered theme: 'company / bn / would' in 18% of articles.",
+    "Among frequent entities, jim taylor appears in the most positive coverage (+1.00) and ian blair in the most negative (-1.00). Co-occurrence with tone is not evidence of cause."
+  ],
+  "topics": [
+    {
+      "topic": 0,
+      "label": "company / bn / would",
+      "prevalence": 0.1714,
+      "top_words": "company, bn, would, firm, year, government, also, tax"
+    },
+    {
+      "topic": 1,
+      "label": "film / good / year",
+      "prevalence": 0.1516,
+      "top_words": "film, good, year, award, star, show, win, include"
+    },
+    {
+      "topic": 2,
+      "label": "game / play / win",
+      "prevalence": 0.1007,
+      "top_words": "game, play, win, go, get, first, player, half"
+    },
+    {
+      "topic": 3,
+      "label": "england / wale / make",
+      "prevalence": 0.0829,
+      "top_words": "england, wale, make, year, would, test, new, rugby"
+    },
+    {
+      "topic": 4,
+      "label": "year / rise / market",
+      "prevalence": 0.1046,
+      "top_words": "year, rise, market, growth, economy, sale, rate, price"
+    },
+    {
+      "topic": 5,
+      "label": "use / software / new",
+      "prevalence": 0.0689,
+      "top_words": "use, software, new, music, make, computer, pc, microsoft"
+    },
+    {
+      "topic": 6,
+      "label": "mail / virus / roddick",
+      "prevalence": 0.0317,
+      "top_words": "mail, virus, roddick, security, site, message, attack, use"
+    },
+    {
+      "topic": 7,
+      "label": "year / win / world",
+      "prevalence": 0.0917,
+      "top_words": "year, win, world, final, first, last, second, take"
+    },
+    {
+      "topic": 8,
+      "label": "would / election / labour",
+      "prevalence": 0.1023,
+      "top_words": "would, election, labour, party, blair, government, minister, tory"
+    },
+    {
+      "topic": 9,
+      "label": "people / mobile / phone",
+      "prevalence": 0.0942,
+      "top_words": "people, mobile, phone, use, technology, game, make, service"
+    }
+  ],
+  "key_players": [
+    [
+      "us",
+      3043
+    ],
+    [
+      "uk",
+      2799
+    ],
+    [
+      "london",
+      1869
+    ],
+    [
+      "britain",
+      1801
+    ],
+    [
+      "europe",
+      1492
+    ],
+    [
+      "france",
+      1421
+    ],
+    [
+      "bbc",
+      1359
+    ],
+    [
+      "england",
+      1232
+    ],
+    [
+      "tony blair",
+      970
+    ],
+    [
+      "blair",
+      834
+    ]
+  ],
+  "category_sentiment": {
+    "mean": {
+      "Business": 0.238,
+      "Entertainment": 0.59,
+      "Politics": 0.054,
+      "Sports": 0.549,
+      "Technology": 0.533
+    },
+    "count": {
+      "Business": 335,
+      "Entertainment": 263,
+      "Politics": 266,
+      "Sports": 342,
+      "Technology": 234
+    }
+  },
+  "topic_by_category": {
+    "Business": {
+      "company / bn / would": 192,
+      "england / wale / make": 0,
+      "film / good / year": 1,
+      "game / play / win": 0,
+      "mail / virus / roddick": 2,
+      "people / mobile / phone": 4,
+      "use / software / new": 3,
+      "would / election / labour": 0,
+      "year / rise / market": 133,
+      "year / win / world": 0
+    },
+    "Entertainment": {
+      "company / bn / would": 3,
+      "england / wale / make": 3,
+      "film / good / year": 241,
+      "game / play / win": 0,
+      "mail / virus / roddick": 0,
+      "people / mobile / phone": 4,
+      "use / software / new": 8,
+      "would / election / labour": 1,
+      "year / rise / market": 1,
+      "year / win / world": 2
+    },
+    "Politics": {
+      "company / bn / would": 58,
+      "england / wale / make": 17,
+      "film / good / year": 4,
+      "game / play / win": 1,
+      "mail / virus / roddick": 1,
+      "people / mobile / phone": 3,
+      "use / software / new": 6,
+      "would / election / labour": 172,
+      "year / rise / market": 3,
+      "year / win / world": 1
+    },
+    "Sports": {
+      "company / bn / would": 2,
+      "england / wale / make": 59,
+      "film / good / year": 0,
+      "game / play / win": 148,
+      "mail / virus / roddick": 4,
+      "people / mobile / phone": 0,
+      "use / software / new": 0,
+      "would / election / labour": 0,
+      "year / rise / market": 0,
+      "year / win / world": 129
+    },
+    "Technology": {
+      "company / bn / would": 5,
+      "england / wale / make": 0,
+      "film / good / year": 7,
+      "game / play / win": 0,
+      "mail / virus / roddick": 18,
+      "people / mobile / phone": 134,
+      "use / software / new": 66,
+      "would / election / labour": 1,
+      "year / rise / market": 3,
+      "year / win / world": 0
+    }
+  }
+}

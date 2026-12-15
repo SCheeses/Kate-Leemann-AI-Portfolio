@@ -1,0 +1,17 @@
+language,detected,confidence,method,category,sentiment,n_entities
+de,de,0.9886,glossary-gist,,,5
+de,de,0.9768,glossary-gist,,,8
+de,de,0.9504,glossary-gist,,,8
+de,de,0.9757,glossary-gist,,,6
+en,en,0.8274,none (already target language),Business,-0.5647,1
+en,en,0.8905,none (already target language),Sports,0.9062,2
+en,en,0.7447,none (already target language),Business,0.6908,3
+en,en,0.7337,none (already target language),Politics,0.3182,0
+es,es,0.9702,glossary-gist,,,3
+es,es,0.9033,glossary-gist,,,5
+es,es,0.8928,glossary-gist,,,8
+es,es,0.8884,glossary-gist,,,5
+fr,fr,0.4517,glossary-gist,,,1
+fr,fr,0.5407,glossary-gist,,,3
+fr,it,0.3469,glossary-gist,,,5
+fr,fr,0.5442,glossary-gist,,,4

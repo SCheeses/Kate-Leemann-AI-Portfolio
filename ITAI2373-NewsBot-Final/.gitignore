@@ -5,6 +5,9 @@ data/processed/*
 # Trained models are recreated by notebooks/02 (pickles can execute code; do not share them)
 data/models/*
 !data/models/.gitkeep
+# Result files that contain BBC article text (not redistributed)
+data/results/02_misclassified.csv
+data/results/07_example_report.*
 # Secrets
 config/.env
 *.env

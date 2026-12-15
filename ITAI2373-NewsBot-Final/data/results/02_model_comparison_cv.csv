@@ -1,0 +1,5 @@
+model,cv_macro_f1,cv_std,train_seconds,params
+ensemble,0.9774607762297801,0.009177004333440928,1.6379,"{'tfidf__max_features': 5000, 'tfidf__ngram_range': (1, 1), 'tfidf__sublinear_tf': True}"
+logistic_regression,0.9763576539139707,0.008614128192758494,1.5944,"{'tfidf__max_features': 5000, 'tfidf__ngram_range': (1, 2), 'tfidf__sublinear_tf': True}"
+naive_bayes,0.9753033533405832,0.011802752268156065,1.2467,"{'tfidf__max_features': 5000, 'tfidf__ngram_range': (1, 2), 'tfidf__sublinear_tf': True}"
+svm,0.9747088960755734,0.012408299931327693,1.6109,"{'tfidf__max_features': 5000, 'tfidf__ngram_range': (1, 2), 'tfidf__sublinear_tf': True}"

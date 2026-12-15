@@ -79,24 +79,34 @@ ITAI2373-NewsBot-Final/
 
 ## Results
 
-Two columns: a **reference run with classical backends only** (no spaCy, VADER, or transformers; [details](data/results/reference_classical_backends/README.md)) and the **full Colab run**, to be filled in from `data/results/`.
+Two runs on the real BBC data:
+- **Full run (14 Dec 2026, local Mac):** spaCy lemmas and NER, plus VADER sentiment. Outputs are in `data/results/` and in the executed notebooks.
+- **Classical reference run (11 Dec 2026):** no spaCy, VADER, or transformers ([details](data/results/reference_classical_backends/README.md)).
 
-| Measure (BBC holdout n=288 unless noted) | Classical reference run | Full Colab run |
+Neither run used the optional transformer backends, so summaries are extractive and embeddings use TF-IDF + LSA.
+
+| Measure (BBC holdout n=288 unless noted) | Classical reference run | Full run (spaCy + VADER) |
 |---|---:|---:|
-| Model chosen by CV macro F1 | ensemble (CV 0.9746) | _fill in_ |
-| Holdout accuracy / macro F1 (midterm SVM: 0.9757 / 0.9740) | 0.9583 / 0.9554 | _fill in_ |
-| Technology recall (midterm: 0.9149) | 0.9149 | _fill in_ |
-| Expected calibration error | 0.042 | _fill in_ |
-| Review threshold 0.6: auto-routed share / accuracy on it | 95.1% / 98.5% | _fill in_ |
-| Errors that the review flag would have caught | 8 of 12 | _fill in_ |
-| Topic model (by UMass coherence) | NMF, k=5, coherence −1.13, diversity 0.98 | _fill in_ |
-| Extractive summary ROUGE-L vs lead-3 / unsupported numbers | 0.651 / 0 | _fill in_ |
-| Semantic search precision@5 (5 probe queries) | 0.96 | _fill in_ |
-| Language detection (16 team-written samples) | 15/16 | _fill in_ |
-| Intent accuracy (27 held-out queries) | 0.815 | _fill in_ |
-| Full single-article analysis time | 0.3 s | _fill in_ |
+| Model chosen by CV macro F1 | ensemble (CV 0.9746) | ensemble (CV 0.9775) |
+| Holdout accuracy / macro F1 (midterm SVM: 0.9757 / 0.9740) | 0.9583 / 0.9554 | **0.9653 / 0.9629** |
+| Technology recall (midterm: 0.9149) | 0.9149 | **0.9362** |
+| Expected calibration error | 0.042 | 0.044 |
+| Review threshold 0.6: auto-routed share / accuracy on it | 95.1% / 98.5% | 95.8% / 98.6% |
+| Errors that the review flag would have caught | 8 of 12 | 5 of 10 |
+| Topic model (by UMass coherence) | NMF, k=5, coherence −1.13, diversity 0.98 | LDA, k=5, coherence −1.03, diversity 0.90 |
+| Extractive summary ROUGE-L vs lead-3 / unsupported numbers | 0.651 / 0 | 0.651 / 0 |
+| Semantic search precision@5 (5 probe queries) | 0.96 | 0.96 |
+| Language detection (16 team-written samples) | 15/16 | 15/16 |
+| Intent accuracy (27 held-out queries) | 0.815 | 0.815 |
+| Full single-article analysis time | 0.3 s | 0.2 s |
 
-The classical run is below the midterm on accuracy, probably because its crude rule-based lemmatizer replaces spaCy. The full run restores spaCy lemmas. Its five topics map almost one-to-one onto the five BBC sections, and its calibration is good (stated confidence tracks accuracy within about 4 points).
+**How this compares with the midterm.** On the same 288 test articles, the ensemble made 10 errors to the midterm SVM's 7. It was chosen by cross-validation on the training data before the test set was scored, and a difference of three articles is within normal variation for a test set this size. What 2.0 adds is visible in the errors:
+
+- The review flag sent half of them to a person.
+- In all 5 flagged cases, the correct section was NewsBot's second choice.
+- Overall, the correct section was NewsBot's first or second choice for 284 of 288 articles (98.6%).
+- Confidence is well calibrated: it tracks actual accuracy within about 4 points.
+- The five discovered topics line up closely with the five BBC sections.
 
 ## Evaluation honesty and limits
 

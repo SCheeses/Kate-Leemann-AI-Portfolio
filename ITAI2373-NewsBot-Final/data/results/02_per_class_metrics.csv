@@ -1,0 +1,6 @@
+,precision,recall,f1,support
+Business,0.9565,0.9851,0.9706,67
+Entertainment,0.9615,0.9434,0.9524,53
+Politics,0.9615,0.9434,0.9524,53
+Sports,0.9855,1.0,0.9927,68
+Technology,0.9565,0.9362,0.9462,47
