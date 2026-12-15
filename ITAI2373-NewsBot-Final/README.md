@@ -62,7 +62,7 @@ ITAI2373-NewsBot-Final/
 ├── tests/             test_preprocessing, test_classification, test_topic_modeling, test_integration
 ├── data/              raw/ (multilingual samples, intent eval set; BBC CSV git-ignored), processed/, models/, results/
 ├── docs/              technical_documentation, user_guide, api_reference, deployment_guide, individual_contributions
-├── reports/           exported PDF deliverables (see reports/README.md)
+├── reports/           submitted deliverables: PDFs and presentation (see reports/README.md)
 └── scripts/           build_notebooks, smoke_test_notebooks, generate_api_reference
 ```
 

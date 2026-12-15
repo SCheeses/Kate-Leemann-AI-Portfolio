@@ -21,6 +21,8 @@ This portfolio documents my development through hands-on projects, executed note
 
 **ITAI 2373 Final Project | Team LeemannTaylor** · [`ITAI2373-NewsBot-Final/`](ITAI2373-NewsBot-Final/)
 
+Team portfolios: [Kate Leemann](https://github.com/SCheeses/Kate-Leemann-AI-Portfolio) · [Roderick Taylor](https://github.com/RTaylor89/RTaylor89-Roderick_Taylor-AI-Portfolio)
+
 Roderick Taylor and I extended our midterm NewsBot into a modular news analysis platform. It is a tested Python package with seven notebooks, and it combines:
 
 - A calibrated ensemble classifier with confidence scores, human-review routing, and term-level explanations
@@ -35,7 +37,9 @@ Every heavy model has a documented classical fallback, and each report records w
 
 ## NewsBot Intelligence System (Midterm)
 
-**ITAI 2373 Midterm | Team LeemannTaylor**
+**ITAI 2373 Midterm | Team LeemannTaylor** · [`ITAI2373-NewsBot-Midterm/`](ITAI2373-NewsBot-Midterm/)
+
+Team portfolios: [Kate Leemann](https://github.com/SCheeses/Kate-Leemann-AI-Portfolio) · [Roderick Taylor](https://github.com/RTaylor89/RTaylor89-Roderick_Taylor-AI-Portfolio)
 
 I collaborated with Roderick Taylor to develop NewsBot, a natural language processing prototype for news categorization and analysis. We contributed equally and shared responsibilities throughout the project.
 

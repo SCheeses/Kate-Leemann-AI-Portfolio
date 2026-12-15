@@ -2,7 +2,7 @@
 
 **ITAI 2373 Midterm | Team LeemannTaylor | Kate Leemann and Roderick Taylor**
 
-[Portfolio repositories](https://github.com/SCheeses/Kate-Leemann-AI-Portfolio) , (https://github.com/RTaylor89/RTaylor89-Roderick_Taylor-AI-Portfolio)
+Team portfolios: [Kate Leemann](https://github.com/SCheeses/Kate-Leemann-AI-Portfolio) · [Roderick Taylor](https://github.com/RTaylor89/RTaylor89-Roderick_Taylor-AI-Portfolio)
 
 ## Status: post-submission correction
 

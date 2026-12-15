@@ -1,12 +1,12 @@
 # Reports
 
-Place the exported PDF deliverables here before final submission. File names must follow the course convention exactly. Points are deducted for incorrect names.
+Submitted deliverables for the ITAI 2373 final project, Team LeemannTaylor ([Kate Leemann](https://github.com/SCheeses/Kate-Leemann-AI-Portfolio) · [Roderick Taylor](https://github.com/RTaylor89/RTaylor89-Roderick_Taylor-AI-Portfolio)).
 
-| Deliverable | File name | Source |
-|---|---|---|
-| Technical documentation | `FP_TechnicalDoc_[SubmitterName]_LeemannTaylor_ITAI2373.pdf` | `docs/technical_documentation.md` + results from `data/results/` |
-| Executive summary | `FP_ExecutiveSummary_[SubmitterName]_LeemannTaylor_ITAI2373.pdf` | Business overview, value proposition, ROI, competitive analysis |
-| Presentation | `FP_Presentation_[SubmitterName]_LeemannTaylor_ITAI2373.pptx` (15–20 slides with speaker notes) or `FP_VideoPresentation_[SubmitterName]_LeemannTaylor_ITAI2373.mp4` | Demo, technical deep dive, business impact |
-| Reflective journal (one per group) | `FP_ReflectiveJournal_LeemannTaylor_ITAI2373.pdf` | ~3 pages: contributions, challenges, lessons, improvements |
+| Deliverable | File |
+|---|---|
+| Technical documentation | [`FP_TechnicalDoc_KateLeemann_LeemannTaylor_ITAI2373.pdf`](FP_TechnicalDoc_KateLeemann_LeemannTaylor_ITAI2373.pdf) |
+| Executive summary | [`FP_ExecutiveSummary_KateLeemann_LeemannTaylor_ITAI2373.pdf`](FP_ExecutiveSummary_KateLeemann_LeemannTaylor_ITAI2373.pdf) |
+| Presentation (19 slides with speaker notes) | [`FP_Presentation_KateLeemann_LeemannTaylor_ITAI2373.pptx`](FP_Presentation_KateLeemann_LeemannTaylor_ITAI2373.pptx) |
+| Reflective journal (one per group) | [`FP_ReflectiveJournal_LeemannTaylor_ITAI2373.pdf`](FP_ReflectiveJournal_LeemannTaylor_ITAI2373.pdf) |
 
-Example: `FP_TechnicalDoc_KateLeemann_LeemannTaylor_ITAI2373.pdf`
+The Markdown source for the technical documentation is [`../docs/technical_documentation.md`](../docs/technical_documentation.md).

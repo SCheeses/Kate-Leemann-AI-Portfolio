@@ -2,7 +2,7 @@
 
 **ITAI 2373 Final Project | Team LeemannTaylor | Kate Leemann and Roderick Taylor**
 
-This is the source document for `FP_TechnicalDoc_[SubmitterName]_LeemannTaylor_ITAI2373.pdf`. Results come from two runs on the BBC data: the full run (spaCy + VADER, `data/results/`) and a classical-backend reference run (`data/results/reference_classical_backends/`). Neither used the optional transformer backends.
+This is the source document for [`reports/FP_TechnicalDoc_KateLeemann_LeemannTaylor_ITAI2373.pdf`](../reports/FP_TechnicalDoc_KateLeemann_LeemannTaylor_ITAI2373.pdf). Results come from two runs on the BBC data: the full run (spaCy + VADER, `data/results/`) and a classical-backend reference run (`data/results/reference_classical_backends/`). Neither used the optional transformer backends.
 
 ---
 

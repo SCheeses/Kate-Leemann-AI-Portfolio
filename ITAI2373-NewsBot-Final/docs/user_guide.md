@@ -86,6 +86,6 @@ In notebook 06, use `bot.ask("your question", ctx)`. Examples:
 
 **Is my text sent anywhere?** No. Everything runs in your notebook session. Transformer models are downloaded once from Hugging Face, and your text is not uploaded.
 
-## Video walkthrough
+## Presentation
 
-*Add the link to your recorded demo here (unlisted YouTube/Vimeo).*
+The team presentation, with speaker notes, is [`reports/FP_Presentation_KateLeemann_LeemannTaylor_ITAI2373.pptx`](../reports/FP_Presentation_KateLeemann_LeemannTaylor_ITAI2373.pptx).
