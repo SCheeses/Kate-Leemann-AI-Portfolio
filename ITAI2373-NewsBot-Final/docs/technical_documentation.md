@@ -126,7 +126,7 @@ spaCy NER (PERSON, ORG, GPE, LOC, DATE, MONEY, EVENT, PRODUCT, NORP). Candidate 
 
 | Check | What it covers | Command |
 |---|---|---|
-| Unit and integration tests (72) | Midterm preprocessing regressions, validator, classifier confidence and explanations, OOV rejection, persistence, topic metrics and trends, summarization and ROUGE, search filters, entity graph, sentiment anomalies, language detection, translation labeling, intents, slots, follow-ups, failure isolation | `python -m pytest -q` |
+| Unit and integration tests (75) | Midterm preprocessing regressions, validator, classifier confidence and explanations, OOV rejection, persistence, topic metrics and trends, summarization and ROUGE, search filters, entity graph, sentiment anomalies, language detection, translation labeling, intents, slots, follow-ups, failure isolation | `python -m pytest -q` |
 | Notebook smoke test | Every notebook code cell runs end to end on synthetic data | `python scripts/smoke_test_notebooks.py` |
 | API reference | Generated from docstrings, so it stays in sync with the code | `python scripts/generate_api_reference.py` |
 

@@ -10,7 +10,7 @@ NewsBot 2.0 grows our midterm classifier into a news analysis platform for edito
 
 | Midterm | NewsBot 2.0 |
 |---|---|
-| One notebook | Modular package (`src/`), 7 focused notebooks, 72 automated tests |
+| One notebook | Modular package (`src/`), 7 focused notebooks, 75 automated tests |
 | Best single model (SVM), probability by SVC | Calibrated **soft-voting ensemble**, secondary labels, **human-review routing**, term-level **explanations**, calibration error and review-queue analysis |
 | Entity counts and co-occurrence | **Relation extraction** and a **knowledge graph** with connection queries |
 | VADER per article | Sentence-level confidence, **entity-level tone**, emotion cues, **trend and anomaly** tracking |
